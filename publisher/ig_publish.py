@@ -204,6 +204,7 @@ def _due():
         if not os.path.exists(f"{folder}/post.md"): continue
         _, fm, _ = load(folder); t = slot(folder)
         if fm.get("type") not in ("reel", "carousel") or fm.get("approved_by_user", "no").lower() != "yes" or fm.get("status") == "posted" or not t: continue
+        if fm.get("cloud") == "yes" and not CLOUD: continue          # handed to the GitHub cloud runner — never publish it from the Mac too
         if t - dt.timedelta(minutes=60) <= now < t and not fm.get("container_id"): print(f"[{name}] preparing ahead of {t:%H:%M}"); prepare(folder)
         elif t <= now < t + dt.timedelta(hours=2): print(f"[{name}] slot {t:%a %H:%M} reached — publishing"); publish(folder)
 

@@ -1,0 +1,37 @@
+name: publish
+# Runs the Instagram publisher in the cloud: every 10 min it publishes approved posts whose slot (IST, from the
+# folder name in content/queue) has arrived. Secrets: IG_ACCESS_TOKEN, IG_USER_ID (repo Settings → Secrets → Actions).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+  push:
+    paths: ["publisher/**", ".github/workflows/publish.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests pillow
+      - name: account check (manual / push runs only)
+        if: github.event_name != 'schedule'
+        run: python publisher/ig_publish.py check
+        env: { IG_CLOUD: "1", IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}", IG_USER_ID: "${{ secrets.IG_USER_ID }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GITHUB_REPO: "${{ github.repository }}" }
+      - name: publish what is due
+        run: python publisher/ig_publish.py due
+        env: { IG_CLOUD: "1", IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}", IG_USER_ID: "${{ secrets.IG_USER_ID }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GITHUB_REPO: "${{ github.repository }}" }
+      - name: save status back to the repo
+        run: |
+          git config user.name "ig-publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content
+          git diff --cached --quiet || (git commit -m "publish: status update" && git pull --rebase && git push)

@@ -1,10 +1,10 @@
 name: publish
-# Runs the Instagram publisher in the cloud: every 10 min it publishes approved posts whose slot (IST, from the
-# folder name in content/queue) has arrived. Secrets: IG_ACCESS_TOKEN, IG_USER_ID (repo Settings → Secrets → Actions).
+# Instagram publisher in the cloud. Triggered every 10 min by an external timer (workflow_dispatch) — GitHub's own
+# schedule below is only a backup (it fires irregularly). Publishes approved posts in content/queue at their slot (IST).
 on:
+  workflow_dispatch: {}
   schedule:
     - cron: "*/10 * * * *"
-  workflow_dispatch: {}
   push:
     paths: ["publisher/**", ".github/workflows/publish.yml"]
 permissions:
@@ -18,12 +18,16 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: load the latest post status (never act on an old snapshot)
+        run: git fetch origin main && git reset --hard origin/main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install --quiet requests pillow
       - name: account check (manual / push runs only)
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'push'
         run: python publisher/ig_publish.py check
         env: { IG_CLOUD: "1", IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}", IG_USER_ID: "${{ secrets.IG_USER_ID }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GITHUB_REPO: "${{ github.repository }}" }
       - name: publish what is due

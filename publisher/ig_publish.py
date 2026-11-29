@@ -50,7 +50,10 @@ def _chk(r):
     except ValueError: j = {"raw": r.text[:300]}
     if r.status_code >= 400 or (isinstance(j, dict) and "error" in j):
         err = j.get("error", j) if isinstance(j, dict) else j
-        sys.exit(f"API error {r.status_code}: {err.get('message', err) if isinstance(err, dict) else err}")
+        if isinstance(err, dict):
+            det = " · ".join(f"{k}={err[k]}" for k in ("code", "error_subcode", "error_user_title", "error_user_msg", "fbtrace_id") if err.get(k))
+            sys.exit(f"API error {r.status_code}: {err.get('message', err)}" + (f" [{det}]" if det else ""))
+        sys.exit(f"API error {r.status_code}: {err}")
     return j
 def get(path, **q): return _chk(requests.get(f"{API}/{path}", params=q, headers=HDR, timeout=60))
 def post(path, **d): return _chk(requests.post(f"{API}/{path}", data=d, headers=HDR, timeout=120))

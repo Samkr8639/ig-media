@@ -175,7 +175,14 @@ def publish(folder, **kw):
         age = dt.datetime.now(IST) - dt.datetime.fromisoformat(fm["container_ready_at"])
         fresh = age < dt.timedelta(hours=22) and get(cid, fields="status_code").get("status_code") == "FINISHED"
     if not fresh: cid = prepare(folder, **kw)
-    mid = post(f"{USER}/media_publish", creation_id=cid)["id"]
+    for attempt in range(3):                                     # Meta sometimes answers media_publish with a transient "Fatal / internal error"
+        try: mid = post(f"{USER}/media_publish", creation_id=cid)["id"]; break
+        except SystemExit as e:
+            print(f"  publish attempt {attempt + 1} failed: {e}", flush=True)
+            if attempt == 2:
+                set_fm(folder, container_id="", container_ready_at="")   # drop this container: the next run builds a fresh one
+                raise
+            time.sleep(20)
     link = get(mid, fields="permalink").get("permalink", "")
     print(f"PUBLISHED {mid} {link}")
     pin = sec.get("Pinned comment", "").strip()

@@ -118,7 +118,7 @@ def wait_ready(cid, limit=1200, every=8):
         time.sleep(every)
 
 def _reel(folder, fm, cap, direct=False, cover_url=None, thumb_offset=None, video_url=None):
-    media = f"{W}/{fm['media']}"; size = os.path.getsize(media)
+    media = f"{W}/{fm['media']}"   # local file — only read for a direct upload / hosting from the Mac (the cloud uses video_url)
     d = dict(media_type="REELS", caption=cap, share_to_feed="true")
     cover_url = cover_url or fm.get("cover_url"); video_url = video_url or fm.get("video_url")
     if cover_url: d["cover_url"] = cover_url
@@ -131,6 +131,7 @@ def _reel(folder, fm, cap, direct=False, cover_url=None, thumb_offset=None, vide
     if video_url:
         cid = post(f"{USER}/media", video_url=video_url, **d)["id"]; print(f"container {cid}: Instagram is fetching the video")
         return cid
+    size = os.path.getsize(media)
     c = post(f"{USER}/media", upload_type="resumable", **d); cid, uri = c["id"], c["uri"]
     print(f"container {cid}: direct upload {size / 1e6:.1f} MB …", flush=True); t0 = time.time()
     with open(media, "rb") as f:
@@ -199,14 +200,19 @@ def due():
 def _due():
     now = dt.datetime.now(IST)
     print(f"[{now:%Y-%m-%d %H:%M} IST] checking queue", flush=True)
+    failed = []
     for name in sorted(os.listdir(QUEUE)):
         folder = f"{QUEUE}/{name}"
         if not os.path.exists(f"{folder}/post.md"): continue
         _, fm, _ = load(folder); t = slot(folder)
         if fm.get("type") not in ("reel", "carousel") or fm.get("approved_by_user", "no").lower() != "yes" or fm.get("status") == "posted" or not t: continue
         if fm.get("cloud") == "yes" and not CLOUD: continue          # handed to the GitHub cloud runner — never publish it from the Mac too
-        if t - dt.timedelta(minutes=60) <= now < t and not fm.get("container_id"): print(f"[{name}] preparing ahead of {t:%H:%M}"); prepare(folder)
-        elif t <= now < t + dt.timedelta(hours=12): print(f"[{name}] slot {t:%a %H:%M} reached — publishing"); publish(folder)
+        try:                                                          # one broken post must never block the others
+            if t - dt.timedelta(minutes=60) <= now < t and not fm.get("container_id"): print(f"[{name}] preparing ahead of {t:%H:%M}"); prepare(folder)
+            elif t <= now < t + dt.timedelta(hours=12): print(f"[{name}] slot {t:%a %H:%M} reached — publishing"); publish(folder)
+        except (Exception, SystemExit) as e:
+            print(f"[{name}] FAILED: {e}", flush=True); failed.append(name)
+    if failed: print(f"::warning::failed this run (will retry next run): {', '.join(failed)}", flush=True)   # never exit non-zero: the workflow must still save the status of posts that DID publish
 
 
 # ------------------------------------------------------------------ cloud queue (GitHub repo is the source of truth for approved posts)

@@ -10,8 +10,8 @@ approved_at: 2026-11-28 (user: "Okay, then do it. Go ahead.")
 video_url: https://github.com/Samkr8639/ig-media/releases/download/media/2026-11-30_2000_reel_promise-race.mp4
 cover_url: https://github.com/Samkr8639/ig-media/releases/download/media/2026-11-30_2000_reel_promise-race_cover.jpg
 cloud: yes
-container_id: 17993654480886375
-container_ready_at: 2026-11-30T19:02+05:30
+container_id: 
+container_ready_at: 
 ---
 
 ## Notes

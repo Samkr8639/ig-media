@@ -8,6 +8,8 @@ approved_by_user: yes
 approved_at: 2026-11-28 (user: "Okay, then do it. Go ahead."); moved to Tue 1 Dec 08:30 on 2026-11-29 (user: post it right after the Promise series)
 slide_urls: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-02_0830_carousel_promise-intervi_slide_01.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-02_0830_carousel_promise-intervi_slide_02.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-02_0830_carousel_promise-intervi_slide_03.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-02_0830_carousel_promise-intervi_slide_04.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-02_0830_carousel_promise-intervi_slide_05.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-02_0830_carousel_promise-intervi_slide_06.jpg
 cloud: yes
+container_id: 17993778887886375
+container_ready_at: 2026-12-01T07:34+05:30
 ---
 
 ## Notes

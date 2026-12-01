@@ -2,7 +2,7 @@
 type: carousel
 slot: Tue 1 Dec 08:30 IST
 topic: Promise interview questions
-status: approved
+status: posted
 media: content/queue/2026-12-01_0830_carousel_promise-interview-qs/slide_01.jpg … slide_06.jpg
 approved_by_user: yes
 approved_at: 2026-11-28 (user: "Okay, then do it. Go ahead."); moved to Tue 1 Dec 08:30 on 2026-11-29 (user: post it right after the Promise series)
@@ -10,6 +10,9 @@ slide_urls: https://github.com/Samkr8639/ig-media/releases/download/media/2026-1
 cloud: yes
 container_id: 17993778887886375
 container_ready_at: 2026-12-01T07:34+05:30
+media_id: 18027429758708618
+permalink: https://www.instagram.com/p/DgY3SAVEkdo/
+posted_at: 2026-12-01T08:31+05:30
 ---
 
 ## Notes

@@ -10,8 +10,8 @@ approved_at: 2026-11-28 (user: "Okay, then do it. Go ahead.")
 video_url: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-01_2000_reel_map-part1.mp4
 cover_url: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-01_2000_reel_map-part1_cover.jpg
 cloud: yes
-container_id: 17993901248886375
-container_ready_at: 2026-12-01T19:02+05:30
+container_id: 
+container_ready_at: 
 ---
 
 ## Notes

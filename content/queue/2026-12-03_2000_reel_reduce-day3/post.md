@@ -10,6 +10,8 @@ approved_at: 2026-11-29 (user: "Yes, schedule both")
 cloud: yes
 video_url: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-03_2000_reel_reduce-day3.mp4
 cover_url: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-03_2000_reel_reduce-day3_cover.jpg
+container_id: 17994378458886375
+container_ready_at: 2026-12-03T19:02+05:30
 ---
 
 ## Notes

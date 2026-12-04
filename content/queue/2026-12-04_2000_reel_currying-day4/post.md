@@ -10,8 +10,8 @@ approved_at: 2026-11-29 (user: "Yes, schedule it")
 cloud: yes
 video_url: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_2000_reel_currying-day4.mp4
 cover_url: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_2000_reel_currying-day4_cover.jpg
-container_id: 17994612359886375
-container_ready_at: 2026-12-04T19:02+05:30
+container_id: 
+container_ready_at: 
 ---
 
 ## Notes

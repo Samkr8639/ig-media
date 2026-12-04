@@ -8,6 +8,8 @@ approved_by_user: yes
 approved_at: 2026-11-29 (user: "Yes, schedule both")
 cloud: yes
 slide_urls: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_01.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_02.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_03.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_04.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_05.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_06.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_07.jpg
+container_id: 17994504290886375
+container_ready_at: 2026-12-04T07:32+05:30
 ---
 
 ## Notes

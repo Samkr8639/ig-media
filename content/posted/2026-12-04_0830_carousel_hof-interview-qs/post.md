@@ -2,7 +2,7 @@
 type: carousel
 slot: Fri 4 Dec 08:30 IST
 topic: map · filter · reduce interview questions (Higher-Order Functions series wrap-up)
-status: approved
+status: posted
 media: content/queue/2026-12-04_0830_carousel_hof-interview-qs/slide_01.jpg … slide_07.jpg
 approved_by_user: yes
 approved_at: 2026-11-29 (user: "Yes, schedule both")
@@ -10,6 +10,9 @@ cloud: yes
 slide_urls: https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_01.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_02.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_03.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_04.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_05.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_06.jpg,https://github.com/Samkr8639/ig-media/releases/download/media/2026-12-04_0830_carousel_hof-interview-q_slide_07.jpg
 container_id: 17994504290886375
 container_ready_at: 2026-12-04T07:32+05:30
+media_id: 18118913090148484
+permalink: https://www.instagram.com/p/DgglauLiXM3/
+posted_at: 2026-12-04T08:31+05:30
 ---
 
 ## Notes
